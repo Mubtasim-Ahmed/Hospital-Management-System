@@ -1,0 +1,17 @@
+{% extends "hospital/base.html" %}
+{% block title %}Remove {{ type }}{% endblock %}
+{% block eyebrow %}Confirm{% endblock %}
+{% block page_title %}Remove this {{ type }}?{% endblock %}
+
+{% block content %}
+<section class="panel form-panel">
+  <p class="confirm-text">This removes <strong>{{ object }}</strong> from the records. This can't be undone.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-danger">Yes, remove it</button>
+      <a href="javascript:history.back()" class="btn-ghost">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

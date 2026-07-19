@@ -1,0 +1,43 @@
+{% extends "hospital/base.html" %}
+{% block title %}{{ patient.name }}{% endblock %}
+{% block eyebrow %}Patient record{% endblock %}
+{% block page_title %}{{ patient.name }}{% endblock %}
+{% block header_action %}<a class="btn" href="{% url 'patient_edit' patient.pk %}">Edit patient</a>{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <dl class="detail-grid">
+    <div><dt>Age</dt><dd>{{ patient.age }}</dd></div>
+    <div><dt>Gender</dt><dd>{{ patient.get_gender_display }}</dd></div>
+    <div><dt>Phone</dt><dd class="mono">{{ patient.phone }}</dd></div>
+    <div><dt>Address</dt><dd>{{ patient.address|default:"—" }}</dd></div>
+    <div><dt>Admitted</dt><dd class="mono">{{ patient.admission_date }}</dd></div>
+  </dl>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Appointments</h2>
+    <a href="{% url 'appointment_add' %}" class="link">Schedule new</a>
+  </div>
+  {% if patient.appointments.all %}
+  <table class="table">
+    <thead>
+      <tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for appt in patient.appointments.all %}
+      <tr>
+        <td>Dr. {{ appt.doctor.name }}</td>
+        <td class="mono">{{ appt.date }}</td>
+        <td class="mono">{{ appt.time }}</td>
+        <td><span class="badge badge-{{ appt.status }}">{{ appt.get_status_display }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No appointments for this patient yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "hospital/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block eyebrow %}Overview{% endblock %}
+{% block page_title %}Today at a glance{% endblock %}
+
+{% block content %}
+<div class="stat-grid">
+  <div class="stat-card">
+    <p class="stat-label">Patients on record</p>
+    <p class="stat-number">{{ patient_count }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-label">Doctors on staff</p>
+    <p class="stat-number">{{ doctor_count }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-label">Appointments logged</p>
+    <p class="stat-number">{{ appointment_count }}</p>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Recent appointments</h2>
+    <a href="{% url 'appointment_list' %}" class="link">View all</a>
+  </div>
+
+  {% if recent_appointments %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in recent_appointments %}
+      <tr>
+        <td>{{ appt.patient.name }}</td>
+        <td>Dr. {{ appt.doctor.name }}</td>
+        <td class="mono">{{ appt.date }}</td>
+        <td class="mono">{{ appt.time }}</td>
+        <td><span class="badge badge-{{ appt.status }}">{{ appt.get_status_display }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No appointments logged yet. <a href="{% url 'appointment_add' %}" class="link">Schedule the first one.</a></p>
+  {% endif %}
+</section>
+{% endblock %}

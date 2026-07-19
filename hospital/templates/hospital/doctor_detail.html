@@ -1,0 +1,36 @@
+{% extends "hospital/base.html" %}
+{% block title %}Dr. {{ doctor.name }}{% endblock %}
+{% block eyebrow %}Staff record{% endblock %}
+{% block page_title %}Dr. {{ doctor.name }}{% endblock %}
+{% block header_action %}<a class="btn" href="{% url 'doctor_edit' doctor.pk %}">Edit doctor</a>{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <dl class="detail-grid">
+    <div><dt>Specialization</dt><dd>{{ doctor.specialization }}</dd></div>
+    <div><dt>Phone</dt><dd class="mono">{{ doctor.phone }}</dd></div>
+    <div><dt>Email</dt><dd class="mono">{{ doctor.email|default:"—" }}</dd></div>
+  </dl>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Appointments</h2></div>
+  {% if doctor.appointments.all %}
+  <table class="table">
+    <thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for appt in doctor.appointments.all %}
+      <tr>
+        <td>{{ appt.patient.name }}</td>
+        <td class="mono">{{ appt.date }}</td>
+        <td class="mono">{{ appt.time }}</td>
+        <td><span class="badge badge-{{ appt.status }}">{{ appt.get_status_display }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No appointments for this doctor yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

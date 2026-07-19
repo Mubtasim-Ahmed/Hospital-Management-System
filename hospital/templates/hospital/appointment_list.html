@@ -1,0 +1,43 @@
+{% extends "hospital/base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block eyebrow %}Ward records{% endblock %}
+{% block page_title %}Appointments{% endblock %}
+{% block header_action %}<a class="btn" href="{% url 'appointment_add' %}">+ Schedule appointment</a>{% endblock %}
+
+{% block content %}
+<section class="panel">
+  {% if appointments %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in appointments %}
+      <tr>
+        <td>{{ appt.patient.name }}</td>
+        <td>Dr. {{ appt.doctor.name }}</td>
+        <td class="mono">{{ appt.date }}</td>
+        <td class="mono">{{ appt.time }}</td>
+        <td>{{ appt.reason|default:"—" }}</td>
+        <td><span class="badge badge-{{ appt.status }}">{{ appt.get_status_display }}</span></td>
+        <td class="row-actions">
+          <a href="{% url 'appointment_edit' appt.pk %}">Edit</a>
+          <a href="{% url 'appointment_delete' appt.pk %}" class="danger">Remove</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No appointments scheduled yet. <a href="{% url 'appointment_add' %}" class="link">Schedule the first one.</a></p>
+  {% endif %}
+</section>
+{% endblock %}

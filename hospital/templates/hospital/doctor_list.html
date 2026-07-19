@@ -1,0 +1,39 @@
+{% extends "hospital/base.html" %}
+{% block title %}Doctors{% endblock %}
+{% block eyebrow %}Ward records{% endblock %}
+{% block page_title %}Doctors{% endblock %}
+{% block header_action %}<a class="btn" href="{% url 'doctor_add' %}">+ Add doctor</a>{% endblock %}
+
+{% block content %}
+<section class="panel">
+  {% if doctors %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Specialization</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for doctor in doctors %}
+      <tr>
+        <td><a class="link" href="{% url 'doctor_detail' doctor.pk %}">Dr. {{ doctor.name }}</a></td>
+        <td>{{ doctor.specialization }}</td>
+        <td class="mono">{{ doctor.phone }}</td>
+        <td class="mono">{{ doctor.email|default:"—" }}</td>
+        <td class="row-actions">
+          <a href="{% url 'doctor_edit' doctor.pk %}">Edit</a>
+          <a href="{% url 'doctor_delete' doctor.pk %}" class="danger">Remove</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No doctors on staff yet. <a href="{% url 'doctor_add' %}" class="link">Add the first one.</a></p>
+  {% endif %}
+</section>
+{% endblock %}

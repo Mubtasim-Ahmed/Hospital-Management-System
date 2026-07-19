@@ -1,0 +1,41 @@
+{% extends "hospital/base.html" %}
+{% block title %}Patients{% endblock %}
+{% block eyebrow %}Ward records{% endblock %}
+{% block page_title %}Patients{% endblock %}
+{% block header_action %}<a class="btn" href="{% url 'patient_add' %}">+ Add patient</a>{% endblock %}
+
+{% block content %}
+<section class="panel">
+  {% if patients %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Phone</th>
+        <th>Admitted</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for patient in patients %}
+      <tr>
+        <td><a class="link" href="{% url 'patient_detail' patient.pk %}">{{ patient.name }}</a></td>
+        <td class="mono">{{ patient.age }}</td>
+        <td>{{ patient.get_gender_display }}</td>
+        <td class="mono">{{ patient.phone }}</td>
+        <td class="mono">{{ patient.admission_date }}</td>
+        <td class="row-actions">
+          <a href="{% url 'patient_edit' patient.pk %}">Edit</a>
+          <a href="{% url 'patient_delete' patient.pk %}" class="danger">Remove</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No patients on record yet. <a href="{% url 'patient_add' %}" class="link">Add the first one.</a></p>
+  {% endif %}
+</section>
+{% endblock %}
